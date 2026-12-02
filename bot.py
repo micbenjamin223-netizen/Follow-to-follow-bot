@@ -349,21 +349,19 @@ async def background_loop(app):
 
 async def post_init(app):
     asyncio.create_task(background_loop(app))
-
-def main():
+import asyncio
+async def main_async():
     load()
     threading.Thread(target=run_web, daemon=True).start()
-    application= ApplicationBuilder().token(BOT_TOKEN).post_init(post_init).build()
+    application = ApplicationBuilder().token(BOT_TOKEN).build()
     application.add_handler(CommandHandler("start", start))
-    application.add_handler(CommandHandler("share", share))
-    application.add_handler(CommandHandler("next", next_partner))
-    application.add_handler(CommandHandler("mydebts", mydebts))
-    application.add_handler(CommandHandler("status", status))
-    application.add_handler(CommandHandler("reactivate", reactivate))
-    application.add_handler(MessageHandler(filters.PHOTO, handle_photo))
-    application.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, handle_text))
-    print("Bot running... CONTINUOUS + CLICKABLE LINKS ON")
-    application.run_polling()
+    application.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, handle_message))
+    await application.initialize()
+    await application.start()
+    print("Bot running...", flush=True)
+    await application.updater.start_polling()
+    await asyncio.Event().wait()
 
 if __name__ == "__main__":
-    main()
+    asyncio.run(main_async()) 
+    
