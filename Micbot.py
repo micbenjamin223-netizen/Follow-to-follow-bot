@@ -18,7 +18,7 @@ from datetime import datetime
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import ApplicationBuilder, CommandHandler, MessageHandler, ContextTypes, filters
 
-BOT_TOKEN = "9011641136:AAF6Qqhuc_mVs_8w4XJk6lRvux6BKutRs3A"
+BOT_TOKEN = os.getenv("BOT_TOKEN")
 FACEBOOK_GROUP_LINK = "https://www.facebook.com/share/g/1GrnGqhVff/"
 INACTIVITY_LIMIT = 30 * 60
 DATA_FILE = "users.json"
