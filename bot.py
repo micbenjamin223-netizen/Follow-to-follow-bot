@@ -355,7 +355,7 @@ async def main_async():
     threading.Thread(target=run_web, daemon=True).start()
     application = ApplicationBuilder().token(BOT_TOKEN).build()
     application.add_handler(CommandHandler("start", start))
-    application.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, handle_message))
+    application.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, handle_text))
     await application.initialize()
     await application.start()
     print("Bot running...", flush=True)
