@@ -1,13 +1,16 @@
 from flask import Flask
 import threading
+import os
 
-app = Flask(__name__)
-@app.route('/')
+flask_app = Flask(__name__)
+
+@flask_app.route('/')
 def home():
     return "Bot is alive!"
+
 def run_web():
-    import os
-    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 10000)))
+    port = int(os.environ.get("PORT", 10000))
+    flask_app.run(host="0.0.0.0", port=port)
 
 threading.Thread(target=run_web, daemon=True).start()
 import asyncio
@@ -350,17 +353,17 @@ async def post_init(app):
 
 def main():
     load()
-    app = ApplicationBuilder().token(BOT_TOKEN).post_init(post_init).build()
-    app.add_handler(CommandHandler("start", start))
-    app.add_handler(CommandHandler("share", share))
-    app.add_handler(CommandHandler("next", next_partner))
-    app.add_handler(CommandHandler("mydebts", mydebts))
-    app.add_handler(CommandHandler("status", status))
-    app.add_handler(CommandHandler("reactivate", reactivate))
-    app.add_handler(MessageHandler(filters.PHOTO, handle_photo))
-    app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, handle_text))
+    application= ApplicationBuilder().token(BOT_TOKEN).post_init(post_init).build()
+    application.add_handler(CommandHandler("start", start))
+    application.add_handler(CommandHandler("share", share))
+    application.add_handler(CommandHandler("next", next_partner))
+    application.add_handler(CommandHandler("mydebts", mydebts))
+    application.add_handler(CommandHandler("status", status))
+    application.add_handler(CommandHandler("reactivate", reactivate))
+    application.add_handler(MessageHandler(filters.PHOTO, handle_photo))
+    application.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, handle_text))
     print("Bot running... CONTINUOUS + CLICKABLE LINKS ON")
-    app.run_polling()
+    application.run_polling()
 
 if __name__ == "__main__":
     main()
