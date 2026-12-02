@@ -12,7 +12,6 @@ def run_web():
     port = int(os.environ.get("PORT", 10000))
     flask_app.run(host="0.0.0.0", port=port)
 
-threading.Thread(target=run_web, daemon=True).start()
 import asyncio
 import json
 import os
@@ -353,6 +352,7 @@ async def post_init(app):
 
 def main():
     load()
+    threading.Thread(target=run_web, daemon=True).start()
     application= ApplicationBuilder().token(BOT_TOKEN).post_init(post_init).build()
     application.add_handler(CommandHandler("start", start))
     application.add_handler(CommandHandler("share", share))
