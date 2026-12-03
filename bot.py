@@ -351,17 +351,18 @@ async def post_init(app):
 
 def main():
     load()
-    app = ApplicationBuilder().token(BOT_TOKEN).post_init(post_init).build()
-    app.add_handler(CommandHandler("start", start))
-    app.add_handler(CommandHandler("share", share))
-    app.add_handler(CommandHandler("next", next_partner))
-    app.add_handler(CommandHandler("mydebts", mydebts))
-    app.add_handler(CommandHandler("status", status))
-    app.add_handler(CommandHandler("reactivate", reactivate))
-    app.add_handler(MessageHandler(filters.PHOTO, handle_photo))
-    app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, handle_text))
-    print("Bot running... CONTINUOUS + CLICKABLE LINKS ON")
-    app.run_polling()
+    threading.Thread(target=run_web, daemon=True).start()
+    application = ApplicationBuilder().token(BOT_TOKEN).build()
+    application.add_handler(CommandHandler("start", start))
+    application.add_handler(CommandHandler("share", share))
+    application.add_handler(CommandHandler("next", next_partner))
+    application.add_handler(CommandHandler("mydebts", mydebts))
+    application.add_handler(CommandHandler("status", status))
+    application.add_handler(CommandHandler("reactivate", reactivate))
+    application.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, handle_text))
+    print("Bot running...", flush=True)
+    application.run_polling()
 
 if __name__ == "__main__":
     main()
+    
