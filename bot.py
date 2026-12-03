@@ -1,15 +1,17 @@
 from flask import Flask
 import threading
+import os
 
-app = Flask(__name__)
-@app.route('/')
+flask_app = Flask(__name__)
+
+@flask_app.route('/')
 def home():
     return "Bot is alive!"
-def run_web():
-    import os
-    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 10000)))
 
-threading.Thread(target=run_web, daemon=True).start()
+def run_web():
+    port = int(os.environ.get("PORT", 10000))
+    flask_app.run(host="0.0.0.0", port=port)
+
 import asyncio
 import json
 import os
@@ -18,11 +20,10 @@ from datetime import datetime
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import ApplicationBuilder, CommandHandler, MessageHandler, ContextTypes, filters
 
-BOT_TOKEN = 
+BOT_TOKEN = os.getenv("BOT_TOKEN")
 FACEBOOK_GROUP_LINK = "https://www.facebook.com/share/g/1GrnGqhVff/"
 INACTIVITY_LIMIT = 30 * 60
 DATA_FILE = "users.json"
-
 users = {}
 counter = 1
 
