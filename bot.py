@@ -24,6 +24,7 @@ BOT_TOKEN = os.getenv("BOT_TOKEN")
 FACEBOOK_GROUP_LINK = "https://www.facebook.com/share/g/1GrnGqhVff/"
 INACTIVITY_LIMIT = 30 * 60
 DATA_FILE = "users.json"
+
 users = {}
 counter = 1
 
