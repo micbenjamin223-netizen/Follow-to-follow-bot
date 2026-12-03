@@ -1,17 +1,15 @@
 from flask import Flask
 import threading
-import os
 
-flask_app = Flask(__name__)
-
-@flask_app.route('/')
+app = Flask(__name__)
+@app.route('/')
 def home():
     return "Bot is alive!"
-
 def run_web():
-    port = int(os.environ.get("PORT", 10000))
-    flask_app.run(host="0.0.0.0", port=port)
+    import os
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 10000)))
 
+threading.Thread(target=run_web, daemon=True).start()
 import asyncio
 import json
 import os
@@ -20,7 +18,7 @@ from datetime import datetime
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import ApplicationBuilder, CommandHandler, MessageHandler, ContextTypes, filters
 
-BOT_TOKEN = os.getenv("BOT_TOKEN")
+BOT_TOKEN = 
 FACEBOOK_GROUP_LINK = "https://www.facebook.com/share/g/1GrnGqhVff/"
 INACTIVITY_LIMIT = 30 * 60
 DATA_FILE = "users.json"
@@ -349,23 +347,20 @@ async def background_loop(app):
 
 async def post_init(app):
     asyncio.create_task(background_loop(app))
-import asyncio
-async def main_async():
+
+def main():
     load()
-    threading.Thread(target=run_web, daemon=True).start()
-    application = ApplicationBuilder().token(BOT_TOKEN).build()
-    application.add_handler(CommandHandler("start", start))
-    application.add_handler(CommandHandler("share", share))
-    application.add_handler(CommandHandler("next", next_partner))
-    application.add_handler(CommandHandler("mydebts", mydebts))
-    application.add_handler(CommandHandler("status", status))
-    application.add_handler(CommandHandler("reactivate", reactivate))
-    application.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, handle_text))
-    await application.initialize()
-    await application.start()
-    print("Bot running...", flush=True)
-    await application.updater.start_polling()
-    await asyncio.Event().wait()
+    app = ApplicationBuilder().token(BOT_TOKEN).post_init(post_init).build()
+    app.add_handler(CommandHandler("start", start))
+    app.add_handler(CommandHandler("share", share))
+    app.add_handler(CommandHandler("next", next_partner))
+    app.add_handler(CommandHandler("mydebts", mydebts))
+    app.add_handler(CommandHandler("status", status))
+    app.add_handler(CommandHandler("reactivate", reactivate))
+    app.add_handler(MessageHandler(filters.PHOTO, handle_photo))
+    app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, handle_text))
+    print("Bot running... CONTINUOUS + CLICKABLE LINKS ON")
+    app.run_polling()
 
 if __name__ == "__main__":
-    asyncio.run(main_async())
+    main()
