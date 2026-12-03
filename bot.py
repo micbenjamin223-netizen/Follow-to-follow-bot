@@ -353,6 +353,7 @@ async def post_init(app):
 def main():
     load()
     threading.Thread(target=run_web, daemon=True).start()
+    asyncio.set_event_loop(asyncio.new_event_loop())
     application = ApplicationBuilder().token(BOT_TOKEN).post_init(post_init).build()
     application.add_handler(CommandHandler("start", start))
     application.add_handler(CommandHandler("share", share))
@@ -367,4 +368,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-    
