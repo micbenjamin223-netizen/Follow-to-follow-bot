@@ -353,7 +353,7 @@ async def post_init(app):
 def main():
     load()
     threading.Thread(target=run_web, daemon=True).start()
-    application = ApplicationBuilder().token(BOT_TOKEN).build()
+    application = ApplicationBuilder().token(BOT_TOKEN).post_init(post_init).build()
     application.add_handler(CommandHandler("start", start))
     application.add_handler(CommandHandler("share", share))
     application.add_handler(CommandHandler("next", next_partner))
@@ -361,6 +361,7 @@ def main():
     application.add_handler(CommandHandler("status", status))
     application.add_handler(CommandHandler("reactivate", reactivate))
     application.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, handle_text))
+    application.add_handler(MessageHandler(filters.PHOTO, handle_photo))
     print("Bot running...", flush=True)
     application.run_polling()
 
