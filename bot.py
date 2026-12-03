@@ -355,6 +355,11 @@ async def main_async():
     threading.Thread(target=run_web, daemon=True).start()
     application = ApplicationBuilder().token(BOT_TOKEN).build()
     application.add_handler(CommandHandler("start", start))
+    application.add_handler(CommandHandler("share", share))
+    application.add_handler(CommandHandler("next", next_partner))
+    application.add_handler(CommandHandler("mydebts", mydebts))
+    application.add_handler(CommandHandler("status", status))
+    application.add_handler(CommandHandler("reactivate", reactivate))
     application.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, handle_text))
     await application.initialize()
     await application.start()
@@ -363,5 +368,4 @@ async def main_async():
     await asyncio.Event().wait()
 
 if __name__ == "__main__":
-    asyncio.run(main_async()) 
-    
+    asyncio.run(main_async())
